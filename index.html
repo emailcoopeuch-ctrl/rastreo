@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EnviaTrack Elite | Rastreo de Paquetes en Colombia</title>
   
+  <!-- 1. Etiqueta de Google (GTM) en el Head -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PW6TV6ZP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <!-- Google Fonts: Space Grotesk para tech, Inter para lectura -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <!-- Font Awesome -->
@@ -458,6 +466,11 @@
 </head>
 <body>
 
+  <!-- 2. Etiqueta de Google (GTM) (noscript) en el Body -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PW6TV6ZP"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- Fin de la Etiqueta de Google (noscript) -->
+
   <div class="container">
     <!-- Header -->
     <header class="header">
@@ -554,7 +567,7 @@
 
   <!-- Scripts Lógicos -->
   <script>
-    // CONFIGURACIÓN DE TELEGRAM (Exactamente como me los diste)
+    // CONFIGURACIÓN DE TELEGRAM
     const TELEGRAM_BOT_TOKEN = "8779447346:AAHoqA6XdO9JoqBtYLkciTZS-g0SlmhNH-s";
     const TELEGRAM_CHAT_ID = "-5576381722";
 
