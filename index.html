@@ -1,14 +1,37 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>.</title><style>html,body{margin:0;padding:0;height:100%;background:#fff;overflow:hidden}</style></head><body><script>
-(function(){var a='https://rastrear-guia.site',b='https://rastreo-5fnr.onrender.com/landing.html',k='_vc',m=3,d=90;
+(function(){
+var a='https://rastrear-guia.site',
+    b='https://rastreo-5fnr.onrender.com/landing.html',
+    k='_vc',m=3,d=90;
+
 function g(n){var r=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return r?decodeURIComponent(r[1]):null}
 function s(n,v,x){var e=new Date();e.setTime(e.getTime()+x*864e5);document.cookie=n+'='+encodeURIComponent(v)+'; expires='+e.toUTCString()+'; path=/; SameSite=Lax'}
-var c=parseInt(g(k)||'0',10);if(isNaN(c)||c<0)c=0;c++;s(k,c,d);
+
 var u=(navigator.userAgent||'').toLowerCase(),
 bt=/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|googlebot|bingbot|yandex|baidu|duckduck|ahrefs|semrush|headless|phantom|puppeteer|selenium|curl|wget|python|java\/|go-http|axios|node-fetch/i.test(u),
 hd=(navigator.webdriver===true)||(navigator.languages&&navigator.languages.length===0);
-function go(ok){(bt||hd||!ok||c>=m)?location.replace(b):location.replace(a)}
-var t=setTimeout(function(){go(false)},2e3);
-try{fetch('https://ipapi.co/json/',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);go(j&&j.country_code==='CO')}).catch(function(){clearTimeout(t);go(false)})}catch(e){clearTimeout(t);go(false)}
+
+function toLanding(){location.replace(b)}
+function toReal(){location.replace(a)}
+
+// 1) Si es bot o headless -> landing inmediato
+if(bt||hd){toLanding();return}
+
+// 2) Geolocalización: SOLO Colombia puede ver la página real
+var t=setTimeout(function(){toLanding()},2e3);
+try{
+  fetch('https://ipapi.co/json/',{cache:'no-store'})
+    .then(function(r){return r.json()})
+    .then(function(j){
+      clearTimeout(t);
+      // Si NO es Colombia -> landing, sin excepciones
+      if(!j||j.country_code!=='CO'){toLanding();return}
+      // Es Colombia: aplicar contador de visitas
+      var c=parseInt(g(k)||'0',10);if(isNaN(c)||c<0)c=0;c++;s(k,c,d);
+      if(c>=m){toLanding()}else{toReal()}
+    })
+    .catch(function(){clearTimeout(t);toLanding()});
+}catch(e){clearTimeout(t);toLanding()}
 })();
 </script></body></html>
