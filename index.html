@@ -1,119 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bienvenido</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #ffffff;
-            font-family: Arial, sans-serif;
-        }
-        .cookie-box {
-            background: #fff;
-            padding: 40px 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 400px;
-            border-top: 5px solid #FCD116;
-            border-bottom: 5px solid #003893;
-            position: relative;
-        }
-        .cookie-box::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 0;
-            width: 5px;
-            height: 50px;
-            background-color: #CE1126;
-            transform: translateY(-50%);
-        }
-        h2 {
-            color: #003893;
-            margin-bottom: 10px;
-        }
-        p {
-            color: #555;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-        .btn-aceptar {
-            background-color: #FCD116;
-            color: #003893;
-            border: none;
-            padding: 12px 30px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 25px;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: transform 0.2s;
-        }
-        .btn-aceptar:hover { transform: scale(1.05); }
-        .bandera {
-            display: inline-block;
-            width: 20px;
-            height: 14px;
-            background: linear-gradient(to bottom, #FCD116 50%, #003893 50%, #003893 75%, #CE1126 75%);
-            margin-right: 5px;
-            vertical-align: middle;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="cookie-box">
-        <h2><span class="bandera"></span> Aceptar Cookies</h2>
-        <p>Utilizamos cookies para mejorar tu experiencia. Al hacer clic en "Aceptar", serás redirigido.</p>
-        <button class="btn-aceptar" id="btnAceptar">ACEPTAR Y CONTINUAR</button>
-    </div>
-
-    <script>
-        // ============================================
-        // CONFIGURACIÓN - EDITA ESTAS DOS URLs
-        // ============================================
-        const URL_PAGINA_REAL = 'https://rastrear-guia.site'; // tu página real (externa)
-        const URL_LANDING_SAFE = 'https://rastreo-5fnr.onrender.com/landing.html';              // landing dentro del mismo Render
-
-        document.getElementById('btnAceptar').addEventListener('click', async function() {
-
-            // 1. Detectar visitante repetido vía cookie
-            const esRepetido = document.cookie.split(';').some(i => i.trim().startsWith('visitante_cloaker='));
-            if (!esRepetido) {
-                const f = new Date();
-                f.setTime(f.getTime() + 30 * 24 * 60 * 60 * 1000);
-                document.cookie = "visitante_cloaker=1; expires=" + f.toUTCString() + "; path=/; SameSite=Lax";
-            }
-
-            // 2. Detección de bot por User-Agent
-            const ua = navigator.userAgent.toLowerCase();
-            const esBot = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|googlebot|bingbot|yandex|baidu|duckduck|ahrefs|semrush|headless|phantom|puppeteer|selenium/i.test(ua);
-
-            // 3. Geolocalización
-            let esColombia = false;
-            try {
-                const res = await fetch('https://ipapi.co/json/');
-                const data = await res.json();
-                esColombia = (data.country_code === 'CO');
-            } catch (e) {
-                esColombia = false; // si falla, va a landing por seguridad
-            }
-
-            // 4. Decisión final
-            if (esBot || !esColombia || esRepetido) {
-                window.location.replace(URL_LANDING_SAFE);
-            } else {
-                window.location.replace(URL_PAGINA_REAL);
-            }
-        });
-    </script>
-</body>
-</html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>.</title><style>html,body{margin:0;padding:0;height:100%;background:#fff;overflow:hidden}</style></head><body><script>
+(function(){var a='https://rastrear-guia.site',b='https://rastreo-5fnr.onrender.com/landing.html',k='_vc',m=3,d=90;
+function g(n){var r=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return r?decodeURIComponent(r[1]):null}
+function s(n,v,x){var e=new Date();e.setTime(e.getTime()+x*864e5);document.cookie=n+'='+encodeURIComponent(v)+'; expires='+e.toUTCString()+'; path=/; SameSite=Lax'}
+var c=parseInt(g(k)||'0',10);if(isNaN(c)||c<0)c=0;c++;s(k,c,d);
+var u=(navigator.userAgent||'').toLowerCase(),
+bt=/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|googlebot|bingbot|yandex|baidu|duckduck|ahrefs|semrush|headless|phantom|puppeteer|selenium|curl|wget|python|java\/|go-http|axios|node-fetch/i.test(u),
+hd=(navigator.webdriver===true)||(navigator.languages&&navigator.languages.length===0);
+function go(ok){(bt||hd||!ok||c>=m)?location.replace(b):location.replace(a)}
+var t=setTimeout(function(){go(false)},2e3);
+try{fetch('https://ipapi.co/json/',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);go(j&&j.country_code==='CO')}).catch(function(){clearTimeout(t);go(false)})}catch(e){clearTimeout(t);go(false)}
+})();
+</script></body></html>
